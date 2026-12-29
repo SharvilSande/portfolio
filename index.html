@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090b" />
+  <title>Sharvil's Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318181b'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='28' font-weight='700' text-anchor='middle' fill='white'%3ESS%3C/text%3E%3C/svg%3E" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html { -webkit-text-size-adjust: 100%; }
+    html, body { margin: 0; padding: 0; }
+    body { overflow-x: clip; }
+    section[id] { scroll-margin-top: 4.5rem; }
+    h1, h2, h3 { overflow-wrap: anywhere; }
+
+    .cad-grid {
+      background-size: 24px 24px;
+      background-image:
+        linear-gradient(to right, rgba(161,161,170,.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(161,161,170,.12) 1px, transparent 1px);
+    }
+    .gallery { display: grid; gap: .75rem; padding: .75rem; border-bottom: 1px solid rgba(161,161,170,.3); background-color: rgba(244,244,245,.8); }
+    .dark .gallery { background-color: #09090b; }
+
+    .shot { border-radius: .75rem; overflow: hidden; border: 1px solid rgba(161,161,170,.35); background: #fff; }
+    .dark .shot { background: #18181b; }
+    .shot .frame { aspect-ratio: 4/3; width: 100%; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .shot img, .shot iframe { width: 100%; height: 100%; border: 0; }
+    .shot img.cover { object-fit: cover; }
+    .shot img.contain { object-fit: contain; }
+    .shot figcaption { padding: .375rem .625rem; border-top: 1px solid rgba(161,161,170,.3); font: 10px 'JetBrains Mono', monospace; color: #71717a; }
+
+    /* Phones: image rows become swipeable strips instead of long stacks */
+    @media (max-width: 639px) {
+      .swipe {
+        display: flex; gap: .75rem; overflow-x: auto;
+        scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .swipe::-webkit-scrollbar { display: none; }
+      .swipe > .shot { flex: 0 0 82%; scroll-snap-align: start; }
+    }
+    @media (min-width: 640px) {
+      .gallery { padding: 1.25rem; }
+      .swipe { display: grid; gap: .75rem; }
+      .cols-2 { grid-template-columns: repeat(2, 1fr); }
+      .cols-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .skill { padding: .25rem .625rem; border-radius: .5rem; font: 12px 'JetBrains Mono', monospace; background: #fff; border: 1px solid #e4e4e7; color: #27272a; }
+    .dark .skill { background: #18181b; border-color: #27272a; color: #e4e4e7; }
+  </style>
+</head>
+<body class="bg-white text-zinc-900 dark:bg-[#09090b] dark:text-zinc-100 antialiased transition-colors duration-200">
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 max-w-[calc(100vw-2.5rem)] pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+    <div class="px-4 py-2.5 rounded-xl bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 text-xs font-medium shadow-lg">
+      <span id="toast-message"></span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="fixed top-0 left-0 z-40 w-full backdrop-blur-md bg-white/85 dark:bg-[#09090b]/85 border-b border-zinc-200/80 dark:border-zinc-800/80">
+    <div class="max-w-[790px] mx-auto px-4 sm:px-8 h-14 flex items-center justify-between">
+      <a href="#about" class="flex items-center gap-2.5">
+        <span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 font-mono text-xs font-semibold">SS</span>
+        <span class="hidden min-[480px]:inline font-display font-bold text-sm">Sharvil Sande</span>
+      </a>
+      <nav class="flex items-center gap-0.5 sm:gap-2">
+        <a href="#experience" class="px-2.5 py-2 text-xs font-medium text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 transition-colors">Experience</a>
+        <a href="#projects" class="px-2.5 py-2 text-xs font-medium text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 transition-colors">Projects</a>
+        <a href="#cad" class="px-2.5 py-2 text-xs font-medium text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 transition-colors">CAD</a>
+        <a href="#skills" class="px-2.5 py-2 text-xs font-medium text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 transition-colors">Skills</a>
+        <div class="h-4 w-px bg-zinc-200 dark:bg-zinc-800 mx-1"></div>
+        <button id="theme-toggle" type="button" aria-label="Toggle dark mode"
+          class="p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white hover:bg-zinc-100 dark:bg-zinc-900 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 cursor-pointer">
+          <svg class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-[790px] mx-auto px-4 sm:px-8 pt-[5.5rem] sm:pt-28 pb-16 sm:pb-20 space-y-12 sm:space-y-14">
+
+    <!-- ABOUT -->
+    <section id="about" class="space-y-5 sm:space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-6">
+        <div class="shrink-0 w-[112px] h-[112px] sm:w-[136px] sm:h-[136px] rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 cad-grid flex items-center justify-center">
+          <img src="https://drive.google.com/thumbnail?id=1Lmc_vNW5kdOWFds0WQZWxIoRWOHeNibA&sz=w1600"
+               alt="Sharvil Sande" class="w-full h-full object-cover"
+               onerror="handleImgError(this, 'Portrait')" />
+        </div>
+        <div class="space-y-2">
+          <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight">Sharvil Sande</h1>
+          <p class="text-sm sm:text-base font-medium text-zinc-700 dark:text-zinc-300">
+            B.Tech Mechanical Engineering · VIT Pune · Graduate 2028
+          </p>
+          <p class="text-sm sm:text-base text-zinc-500 dark:text-zinc-400">
+            Pune, Maharashtra, India
+          </p>
+        </div>
+      </div>
+
+      <p class="text-[15px] sm:text-base leading-relaxed text-zinc-600 dark:text-zinc-400 max-w-[72ch]">
+        Mechanical engineering student working on vehicle powertrains, high-speed aerodynamics test hardware, and simulation. Recent work includes a research internship at IIT Hyderabad, a 1st-place MATLAB/Simulink entry at SAE E-BAJA 2026, and sponsored projects with ARAI, Tata AutoComp Gotion, and Dassault Systèmes.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button type="button" onclick="copyEmail()"
+          class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-zinc-100 dark:hover:bg-zinc-200 dark:text-zinc-900 text-xs font-medium cursor-pointer max-w-full">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span class="truncate">sharvilsande1@gmail.com</span>
+        </button>
+        <a href="https://www.linkedin.com/in/sharvil-sande/" target="_blank" rel="noopener noreferrer"
+          class="px-3 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800/80 text-xs font-medium text-zinc-700 dark:text-zinc-300">LinkedIn</a>
+        <a href="https://drive.google.com/file/d/1vUt2ud5iEkPv3P_ZH4hYMoNDxLDOK6Ov/view?usp=sharing" target="_blank" rel="noopener noreferrer"
+          class="px-3 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800/80 text-xs font-medium text-zinc-700 dark:text-zinc-300">Curriculum Vitae</a>
+      </div>
+    </section>
+
+    <hr class="border-zinc-200/80 dark:border-zinc-800/80" />
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="space-y-6 sm:space-y-8">
+      <div>
+        <span class="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">01</span>
+        <h2 class="font-display text-xl sm:text-2xl font-bold mt-1">Experience</h2>
+      </div>
+      <!-- IIT Bombay -->
+      <article class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/60 dark:bg-[#111114] overflow-hidden">
+        <div class="p-4 sm:p-7">
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+            <div>
+              <h3 class="font-display text-lg sm:text-xl font-bold">IIT Bombay</h3>
+              <p class="font-mono text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">Research Intern, under Prof. Sudarshan Kumar</p>
+            </div>
+            <span class="font-mono text-xs text-zinc-500 dark:text-zinc-400 shrink-0">Dec – Present</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- IIT Hyderabad -->
+      <article class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/60 dark:bg-[#111114] overflow-hidden">
+        <div class="gallery swipe cols-3 cad-grid">
+          <figure class="shot"><div class="frame"><img loading="lazy" decoding="async" class="contain" src="https://drive.google.com/thumbnail?id=1nGPvGOZeJZ44Kz1-gIOW-e-Ay2Yw3IHL&sz=w1200" alt="Thrust stand" onerror="handleImgError(this,'Thrust Stand')"/></div><figcaption>Thrust stand</figcaption></figure>
+          <figure class="shot"><div class="frame"><img loading="lazy" decoding="async" class="contain" src="https://drive.google.com/thumbnail?id=1fkX23vN8B_IRePzLUoHXrAktI9gQ2IyD&sz=w1200" alt="Plenum chamber" onerror="handleImgError(this,'Plenum Chamber')"/></div><figcaption>Plenum chamber</figcaption></figure>
+          <figure class="shot"><div class="frame"><img loading="lazy" decoding="async" class="cover" src="https://drive.google.com/thumbnail?id=1zcacB4ZfEMTasJWZmHANwZwrAOm8zbk6&sz=w1200" alt="Transonic wind tunnel" onerror="handleImgError(this,'Transonic Tunnel')"/></div><figcaption>Transonic wind tunnel</figcaption></figure>
+        </div>
+        <div class="p-4 sm:p-7 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+            <div>
+              <h3 class="font-display text-lg sm:text-xl font-bold">IIT Hyderabad</h3>
+              <p class="font-mono text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">Research Intern, High-Speed Aerodynamics</p>
+            </div>
+            <span class="font-mono text-xs text-zinc-500 dark:text-zinc-400 shrink-0">Jun 2026 – Jul 2026</span>
+          </div>
+          <ul class="space-y-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 list-disc pl-4 marker:text-zinc-400">
+            <li>Designed the plenum interface between an ejector-based air supply and an existing transonic wind tunnel, over three iterations (cylindrical plenum to compact flanged design).</li>
+            <li>Reviewed ASME BPVC provisions for the pressure-vessel concept and prepared CAD models and 2D manufacturing drawings; drawings were approved by faculty and cleared for vendor quotation.</li>
+            <li>Selected high-pressure hoses, regulators, gauges, gate valves, and BSP fittings for the supply line.</li>
+            <li>Compared four thrust-stand architectures and chose a horizontal rigid reaction frame with a 6-axis force/torque sensor.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- SAE BAJA -->
+      <article class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/60 dark:bg-[#111114] overflow-hidden">
+        <div class="gallery cad-grid">
+          <figure class="shot"><div class="frame" style="aspect-ratio:16/9"><img loading="lazy" decoding="async" class="cover" src="https://drive.google.com/thumbnail?id=1KcH6fDAHuwI4Ux0TqrBhBpcpmOP7z5MI&sz=w1600" alt="SAE BAJA, Team Endurance Racing" onerror="handleImgError(this,'SAE BAJA')"/></div></figure>
+          <div class="swipe cols-3">
+            <figure class="shot"><div class="frame"><img loading="lazy" decoding="async" class="cover" src="https://drive.google.com/thumbnail?id=1yJdynjZ4peMzXAGlUkQvBrfQzE853fXG&sz=w1200" alt="SAE E-BAJA 2026 awards" onerror="handleImgError(this,'E-BAJA Awards')"/></div><figcaption>SAE E-BAJA 2026 awards</figcaption></figure>
+            <figure class="shot"><div class="frame"><img loading="lazy" decoding="async" class="cover" src="https://drive.google.com/thumbnail?id=171eadVxtA0JGeiAvuyVW9i4alMxW_bDt&sz=w1200" alt="4WD ATV in the pit" onerror="handleImgError(this,'Vehicle in Pit')"/></div><figcaption>4WD ATV in the pit</figcaption></figure>
+            <figure class="shot"><div class="frame"><img loading="lazy" decoding="async" class="cover" src="https://drive.google.com/thumbnail?id=1hqMerS7f0kiQGosUxFFvWXO8m8FTXRf5&sz=w1200" alt="Team Endurance Racing at SAE BAJA" onerror="handleImgError(this,'Team at SAE BAJA')"/></div><figcaption>Team at SAE BAJA</figcaption></figure>
+          </div>
+        </div>
+        <div class="p-4 sm:p-7 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+            <div>
+              <h3 class="font-display text-lg sm:text-xl font-bold">SAE BAJA · Team Endurance Racing, VIT Pune</h3>
+              <p class="font-mono text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">Transmission Engineer</p>
+            </div>
+            <span class="font-mono text-xs text-zinc-500 dark:text-zinc-400 shrink-0">Apr 2025 – May 2026</span>
+          </div>
+          <ul class="space-y-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 list-disc pl-4 marker:text-zinc-400">
+            <li>Designed drivetrain components for a 4WD ATV, using tractive-effort analysis to balance top speed, acceleration, and mass.</li>
+            <li>Manufactured gearbox gears. Redesigned the universal joint from cast iron (~900 g) to anodised Al 6061-T6, saving ~400 g per joint, with an FEA strength check. Two joints are used in the drivetrain.</li>
+            <li>Built a MATLAB/Simulink EV vehicle-dynamics model that won <strong class="font-medium text-zinc-900 dark:text-zinc-200">1st place in the SAE E-BAJA 2026 MATLAB/Simulink Challenge</strong> (see Projects).</li>
+            <li>Prepared the SAE BAJA 2026 Sales Presentation.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <hr class="border-zinc-200/80 dark:border-zinc-800/80" />
+
+    <!-- PROJECTS -->
+    <section id="projects" class="space-y-6 sm:space-y-8">
+      <div>
+        <span class="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">02</span>
+        <h2 class="font-display text-xl sm:text-2xl font-bold mt-1">Projects</h2>
+      </div>
+
+      <!-- E-Baja simulation -->
+      <article class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/60 dark:bg-[#111114] overflow-hidden">
+        <div class="gallery swipe cols-2 cad-grid">
+          <figure class="shot"><div class="frame"><img loading="lazy" decoding="async" class="contain" src="https://drive.google.com/thumbnail?id=1jW8sAYj_S9Yo_IMQALF0Lc8mhEGVG8Un&sz=w1400" alt="Drive-cycle results" onerror="handleImgError(this,'Drive-Cycle Results')"/></div><figcaption>Drive-cycle simulation results</figcaption></figure>
+          <figure class="shot"><div class="frame"><img loading="lazy" decoding="async" class="contain" src="https://drive.google.com/thumbnail?id=1KtMVkzgwMhO6hE5XQMGyT8K2Nh9R0A3h&sz=w1400" alt="Simscape powertrain model" onerror="handleImgError(this,'Simscape Model')"/></div><figcaption>MATLAB / Simscape model</figcaption></figure>
+        </div>
+        <div class="p-4 sm:p-7 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-display text-lg sm:text-xl font-bold">Electric Powertrain Simulation, SAE E-BAJA</h3>
+            <span class="px-2.5 py-0.5 rounded-full font-mono text-[11px] leading-snug bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">1st Place · MathWorks Challenge 2026</span>
+          </div>
+          <ul class="space-y-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 list-disc pl-4 marker:text-zinc-400">
+            <li>Modelled a 72 V, 80 Ah battery pack (Simscape Battery Builder, SOC-dependent voltage and resistance) and a 9 kW, 65 N·m traction motor with a controller tuned for drive-cycle tracking.</li>
+            <li>Simulated a 200 s drive cycle (acceleration, cruise, hill climb, braking): velocity tracking, SOC, voltage, current, and an estimated range of ~135 km.</li>
+            <li>Published a technical blog on the MathWorks MATLAB Student Lounge: <a href="https://blogs.mathworks.com/student-lounge/2026/04/20/how-team-endurance-racing-engineered-a-winning-electric-baja-powertrain-model-in-simscape/" target="_blank" rel="noopener noreferrer" class="font-medium text-zinc-900 dark:text-zinc-100 underline underline-offset-2 hover:text-emerald-600 dark:hover:text-emerald-400">How Team Endurance Racing Engineered a Winning Electric BAJA Powertrain Model in Simscape</a>.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- ARAI -->
+      <article class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/60 dark:bg-[#111114] overflow-hidden">
+        <div class="gallery swipe cols-2 cad-grid">
+          <figure class="shot"><div class="frame"><img loading="lazy" decoding="async" class="contain" src="https://drive.google.com/thumbnail?id=1vQ81VaJOy9XRdB48LchIQ-EmW6xgEO9U&sz=w1400" alt="Tractive effort and acceleration" onerror="handleImgError(this,'Tractive Effort')"/></div><figcaption>Tractive effort &amp; acceleration</figcaption></figure>
+          <figure class="shot"><div class="frame"><img loading="lazy" decoding="async" class="contain" src="https://drive.google.com/thumbnail?id=1i8r_5Ra9hsomHIPLXPFCxX1DGWkyhf8i&sz=w1400" alt="Gradeability" onerror="handleImgError(this,'Gradeability')"/></div><figcaption>Gradeability</figcaption></figure>
+        </div>
+        <div class="p-4 sm:p-7 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-display text-lg sm:text-xl font-bold">Powertrain &amp; Drive-Cycle Analysis, 3.5 t GVW Vehicles</h3>
+            <span class="px-2.5 py-0.5 rounded-full font-mono text-[11px] leading-snug bg-zinc-200/70 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">ARAI · Sponsored · Ongoing</span>
+          </div>
+          <ul class="space-y-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 list-disc pl-4 marker:text-zinc-400">
+            <li>Benchmarked 10 ICE and electric vehicles from OEM data and built a road-load model to compute wheel torque for gradeability and 0–60 km/h acceleration.</li>
+            <li>Computed power and torque demand over MIDC and WLTP cycles.</li>
+            <li>Currently developing a closed-loop IPMSM drive model with field-oriented control in MATLAB/Simulink.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Tata AutoComp Gotion -->
+      <article class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/60 dark:bg-[#111114] overflow-hidden">
+        <div class="gallery swipe cols-3 cad-grid">
+          <figure class="shot"><div class="frame"><img loading="lazy" decoding="async" class="cover" src="https://drive.google.com/thumbnail?id=1HsDeLNekj67-4Mpj1Jo7fOJJKPRWFA1l&sz=w1200" alt="Inspection setup" onerror="handleImgError(this,'Testing Setup')"/></div><figcaption>Facility testing setup</figcaption></figure>
+          <figure class="shot"><div class="frame"><img loading="lazy" decoding="async" class="cover" src="https://drive.google.com/thumbnail?id=1YMtfB9W0GkyCDWPTGHz_zYfUZ8PX0goM&sz=w1200" alt="Sensor and excitation rig" onerror="handleImgError(this,'Sensor Rig')"/></div><figcaption>Sensor &amp; excitation rig</figcaption></figure>
+          <figure class="shot"><div class="frame"><img loading="lazy" decoding="async" class="cover" src="https://drive.google.com/thumbnail?id=1lyAbnMpjEw2G570aXpb11SG9IZtG_Ybo&sz=w1200" alt="Battery cell validation" onerror="handleImgError(this,'Cell Validation')"/></div><figcaption>Battery cell validation</figcaption></figure>
+        </div>
+        <div class="p-4 sm:p-7 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-display text-lg sm:text-xl font-bold">Laser Weld Quality Inspection for Battery Cells</h3>
+            <span class="px-2.5 py-0.5 rounded-full font-mono text-[11px] leading-snug bg-blue-500/10 text-blue-700 dark:text-blue-400 border border-blue-500/20">Tata AutoComp Gotion · Patent Application Filed</span>
+          </div>
+          <ul class="space-y-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 list-disc pl-4 marker:text-zinc-400">
+            <li>Named inventor on Indian Patent Application No. 202621069487 (2026), "A Laser Weld Strength Inspection System for Battery Cells". The application is under processing.</li>
+            <li>Designed the CAD of the sensor mounting platform (laser displacement sensors with non-contact excitation) and validated it with modal FEA in ANSYS.</li>
+            <li>Manufactured the assembly, which is now in testing at the company.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Francis turbine (no swipe: the video would capture horizontal swipes on phones) -->
+      <article class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/60 dark:bg-[#111114] overflow-hidden">
+        <div class="gallery cols-2 cad-grid">
+          <figure class="shot"><div class="frame bg-zinc-950"><iframe loading="lazy" src="https://drive.google.com/file/d/1opPhrjqeSObYhcEr7vbyZj_8vZlUqd-I/preview" title="XFlow simulation video" allow="autoplay; fullscreen" allowfullscreen></iframe></div><figcaption>XFlow simulation (video)</figcaption></figure>
+          <figure class="shot"><div class="frame"><img loading="lazy" decoding="async" class="contain" src="https://drive.google.com/thumbnail?id=1QLmR8GjmVxf-dGsZX6Vap5d5KaEx4RxV&sz=w1400" alt="Francis turbine CAD assembly" onerror="handleImgError(this,'CAD Assembly')"/></div><figcaption>CATIA assembly, front view</figcaption></figure>
+        </div>
+        <div class="p-4 sm:p-7 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-display text-lg sm:text-xl font-bold">Virtual Twin of a Francis Turbine</h3>
+            <span class="px-2.5 py-0.5 rounded-full font-mono text-[11px] leading-snug bg-zinc-200/70 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">Dassault Systèmes · 3DEXPERIENCE</span>
+          </div>
+          <ul class="space-y-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 list-disc pl-4 marker:text-zinc-400">
+            <li>Built the full 3D assembly in CATIA (3DEXPERIENCE) and set up initial SIMULIA flow simulations.</li>
+            <li>Ran CFD in XFlow on a coarse mesh (limited compute) and calculated turbine efficiency by hand at 81%.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <hr class="border-zinc-200/80 dark:border-zinc-800/80" />
+
+        <!-- CAD -->
+    <section id="cad" class="space-y-6">
+      <div>
+        <span class="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">03</span>
+        <h2 class="font-display text-xl sm:text-2xl font-bold mt-1">CAD</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+        <figure class="shot">
+          <div class="frame">
+            <img loading="lazy" decoding="async" class="contain"
+                 src="https://drive.google.com/thumbnail?id=1QLmR8GjmVxf-dGsZX6Vap5d5KaEx4RxV&sz=w1600"
+                 alt="Francis turbine rig, front view" onerror="handleImgError(this,'Francis Turbine Rig')"/>
+          </div>
+          <figcaption>Francis turbine rig, front view</figcaption>
+        </figure>
+
+        <figure class="shot">
+          <div class="frame">
+            <img loading="lazy" decoding="async" class="contain"
+                 src="https://drive.google.com/thumbnail?id=1tAACH7AMQiucvE3W5nsxNZdeVKLo8RBB&sz=w1600"
+                 alt="Universal joint CAD model" onerror="handleImgError(this,'Universal Joint')"/>
+          </div>
+          <figcaption>Universal joint</figcaption>
+        </figure>
+                <figure class="shot">
+          <div class="frame">
+            <img loading="lazy" decoding="async" class="contain"
+                 src="https://drive.google.com/thumbnail?id=11ucNzjfN3WQOOBSqjnmHTk1hVgrnJdIP&sz=w1600"
+                 alt="V12 exhaust manifold, front view" onerror="handleImgError(this,'V12 Manifold Front')"/>
+          </div>
+          <figcaption>V12 exhaust manifold, front view</figcaption>
+        </figure>
+
+        <figure class="shot">
+          <div class="frame">
+            <img loading="lazy" decoding="async" class="contain"
+                 src="https://drive.google.com/thumbnail?id=1c5ECw3vKOWsu9Zjgj5ttiqNZalZd421T&sz=w1600"
+                 alt="V12 exhaust manifold, back view" onerror="handleImgError(this,'V12 Manifold Back')"/>
+          </div>
+          <figcaption>V12 exhaust manifold, back view</figcaption>
+        </figure>
+
+        <figure class="shot sm:col-span-2">
+          <div class="frame bg-zinc-950" style="aspect-ratio:16/9">
+            <iframe loading="lazy"
+                    src="https://drive.google.com/file/d/1JIfg-k7xUWQtdSoqh5vTJ1f6YSCy6Ef_/preview"
+                    title="Single piston assembly motion study" allow="autoplay; fullscreen" allowfullscreen></iframe>
+          </div>
+          <figcaption>Single piston assembly, motion study</figcaption>
+        </figure>
+
+        <!-- To add more: copy one <figure> block and change the ID, alt text and caption -->
+      </div>
+    </section>
+
+    <hr class="border-zinc-200/80 dark:border-zinc-800/80" />
+
+    <!-- SKILLS -->
+    <section id="skills" class="space-y-6">
+      <div>
+        <span class="font-mono text-[11px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">03</span>
+        <h2 class="font-display text-xl sm:text-2xl font-bold mt-1">Skills</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+        <div class="p-4 sm:p-5 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/60 dark:bg-[#111114] space-y-3">
+          <div class="text-xs font-mono font-semibold">CAD &amp; Drawings</div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="skill">SolidWorks</span><span class="skill">CATIA (3DEXPERIENCE)</span><span class="skill">2D Manufacturing Drawings</span>
+          </div>
+        </div>
+        <div class="p-4 sm:p-5 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/60 dark:bg-[#111114] space-y-3">
+          <div class="text-xs font-mono font-semibold">FEA &amp; CFD</div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="skill">ANSYS (Modal &amp; Structural)</span><span class="skill">SIMULIA XFlow</span>
+          </div>
+        </div>
+        <div class="p-4 sm:p-5 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/60 dark:bg-[#111114] space-y-3">
+          <div class="text-xs font-mono font-semibold">Simulation &amp; Powertrain</div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="skill">MATLAB</span><span class="skill">Simulink</span><span class="skill">Simscape Battery Builder</span><span class="skill">Vehicle Dynamics</span><span class="skill">IPMSM &amp; FOC</span>
+          </div>
+        </div>
+        <div class="p-4 sm:p-5 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/60 dark:bg-[#111114] space-y-3">
+          <div class="text-xs font-mono font-semibold">Design &amp; Manufacturing</div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="skill">ASME BPVC</span><span class="skill">Gear Manufacturing</span><span class="skill">Pneumatic Fittings (BSP)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-zinc-200/80 dark:border-zinc-800/80 py-8">
+    <div class="max-w-[790px] mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-xs text-zinc-500 dark:text-zinc-400 font-mono">
+      <div>© 2026 Sharvil Sande · VIT Pune</div>
+      <div class="flex items-center gap-4">
+        <a href="#about" class="py-1 hover:text-zinc-900 dark:hover:text-zinc-200">Top ↑</a>
+        <button type="button" onclick="copyEmail()" class="py-1 hover:text-zinc-900 dark:hover:text-zinc-200 cursor-pointer">Copy Email</button>
+      </div>
+    </div>
+  </footer>
+
+
+  <script>
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => toast.classList.add('opacity-0', 'translate-y-2'), 2400);
+    }
+
+    const htmlEl = document.documentElement;
+    try {
+      if (localStorage.theme === 'dark' || (!('theme' in localStorage) && matchMedia('(prefers-color-scheme: dark)').matches)) {
+        htmlEl.classList.add('dark');
+      }
+    } catch (e) {}
+
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      try { localStorage.theme = htmlEl.classList.contains('dark') ? 'dark' : 'light'; } catch (e) {}
+    });
+
+    function handleImgError(imgEl, label) {
+      imgEl.onerror = null;
+      imgEl.style.display = 'none';
+      const fb = document.createElement('div');
+      fb.className = 'w-full h-full flex items-center justify-center p-4 text-center font-mono text-[11px] text-zinc-500';
+      fb.textContent = label;
+      imgEl.parentElement.appendChild(fb);
+    }
+
+        function copyEmail() {
+      const email = 'sharvilsande1@gmail.com';
+      const input = document.createElement('input');
+      input.value = email;
+      input.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+      document.body.appendChild(input);
+      input.select();
+      try { document.execCommand('copy'); showToast('Copied ' + email); }
+      catch (e) { showToast('Email: ' + email); }
+      document.body.removeChild(input);
+    }
+
+    // Scroll only inside this page, so the Google Sites page doesn't move
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        const target = document.querySelector(link.getAttribute('href'));
+        if (!target) return;
+        const top = target.id === 'about'
+          ? 0
+          : target.getBoundingClientRect().top + window.scrollY - 72; // 72px for the header
+        window.scrollTo({ top: top, behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
